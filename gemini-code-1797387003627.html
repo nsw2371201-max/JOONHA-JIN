@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>진준하 강사 공식 홈페이지 | 로봇 교육 및 안전 실무 전문가</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* =========================================
+       1. 기본 설정 및 컬러 변수 (큰 글씨 & 고급스러운 톤)
+    ========================================= */
+    :root {
+      --primary: #0f2547;        /* 신뢰감 있는 딥 네이비 */
+      --primary-light: #1e3f73;  /* 보조 네이비 */
+      --accent: #0284c7;         /* 미래지향적 로보틱스 블루 */
+      --accent-hover: #0369a1;
+      --bg-light: #f8fafc;       /* 밝은 배경 */
+      --bg-white: #ffffff;
+      --text-dark: #0f172a;      /* 고대비 진한 본문색 */
+      --text-muted: #334155;     /* 보조 텍스트 */
+      --border-color: #cbd5e1;
+      --shadow-sm: 0 4px 12px rgba(15, 37, 71, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 37, 71, 0.12);
+      --radius: 16px;
+      --header-height: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 19px; /* 전체적으로 크고 시원하게 보이도록 기본 폰트 크기 상향 */
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-white);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 96px 0;
+      scroll-margin-top: var(--header-height);
+    }
+
+    /* 섹션 공통 헤더 */
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background-color: #e0f2fe;
+      color: var(--accent-hover);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .section-desc {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       2. 상단 고정 내비게이션 (반응형)
+    ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-height);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      transition: box-shadow 0.3s ease;
+    }
+
+    header.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-menu a {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      padding: 8px 4px;
+      transition: color 0.2s;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background-color: var(--primary);
+      color: #ffffff !important;
+      padding: 10px 22px !important;
+      border-radius: 10px;
+      transition: background-color 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent) !important;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       3. 히어로 섹션 (Hero Section)
+    ========================================= */
+    .hero {
+      background: linear-gradient(135deg, #0b1b36 0%, #153363 60%, #0c4a6e 100%);
+      color: #ffffff;
+      padding: 90px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-subtitle {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #bae6fd;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 22px;
+    }
+
+    .hero-title strong {
+      color: #38bdf8;
+    }
+
+    .hero-text {
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      color: #e2e8f0;
+      margin-bottom: 34px;
+      line-height: 1.75;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .hero-tag {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 30px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      min-height: 54px;
+    }
+
+    .btn-primary {
+      background-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: #0369a1;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-outline:hover {
+      background-color: #ffffff;
+      color: var(--primary);
+    }
+
+    /* 강사 프로필 카드 (히어로 우측) */
+    .hero-profile-card {
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--text-dark);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .instructor-photo-wrap {
+      width: 210px;
+      height: 250px;
+      margin: 0 auto 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 4px solid #e0f2fe;
+      background-color: #e2e8f0;
+    }
+
+    .instructor-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .instructor-name {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .instructor-role {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+      margin-bottom: 14px;
+    }
+
+    .instructor-summary {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      background: var(--bg-light);
+      padding: 12px 14px;
+      border-radius: 10px;
+      line-height: 1.55;
+    }
+
+    /* =========================================
+       4. 강사 소개 섹션 (Profile & Credentials)
+    ========================================= */
+    .about-section {
+      background-color: var(--bg-light);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .about-card {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #e2e8f0;
+    }
+
+    .about-card h3 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e0f2fe;
+    }
+
+    .career-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 14px;
+      font-size: 1.02rem;
+    }
+
+    .career-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* =========================================
+       5. 핵심 3대 강의 카테고리 섹션
+    ========================================= */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .category-card {
+      background: var(--bg-white);
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .category-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cat-number {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .cat-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .cat-target {
+      display: inline-block;
+      background: #f1f5f9;
+      color: var(--primary-light);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    .cat-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+
+    .cat-points {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 18px;
+    }
+
+    .cat-points li {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .cat-points li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* =========================================
+       6. 이번 달 강의계획서 섹션
+    ========================================= */
+    .syllabus-section {
+      background-color: var(--bg-light);
+    }
+
+    .tab-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .tab-btn {
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid var(--border-color);
+      background: var(--bg-white);
+      color: var(--text-dark);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-height: 50px;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .syllabus-box {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #cbd5e1;
+      display: none;
+    }
+
+    .syllabus-box.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .syllabus-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .syllabus-header h3 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .syllabus-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      background: #f1f5f9;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--accent-hover);
+      margin-bottom: 4px;
+    }
+
+    .meta-item span {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .curriculum-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    .curriculum-table th,
+    .curriculum-table td {
+      border: 1px solid #cbd5e1;
+      padding: 16px 18px;
+      text-align: left;
+      font-size: 1rem;
+    }
+
+    .curriculum-table th {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .curriculum-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    /* =========================================
+       7. 강의 문의 & 푸터
+    ========================================= */
+    .contact-banner {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 56px 40px;
+      text-align: center;
+    }
+
+    .contact-banner h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .contact-banner p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 32px;
+    }
+
+    .contact-info-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .contact-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 16px 28px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    footer {
+      background-color: #091529;
+      color: #94a3b8;
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 0.92rem;
+    }
+
+    /* =========================================
+       8. 오른쪽 맨 밑 'TOP' 버튼
+    ========================================= */
+    #topBtn {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 999;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: 3px solid #38bdf8;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px);
+      transition: all 0.3s ease;
+    }
+
+    #topBtn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #topBtn:hover {
+      background-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    /* =========================================
+       9. 반응형 미디어 쿼리 (태블릿 & 모바일)
+    ========================================= */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-tags,
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-profile-card {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      html {
+        font-size: 17px;
+      }
+
+      section {
+        padding: 68px 0;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        flex-direction: column;
+        gap: 0;
+        border-bottom: 2px solid var(--primary);
+        display: none;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .nav-menu li {
+        width: 100%;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .nav-menu a {
+        display: block;
+        padding: 16px 24px;
+        width: 100%;
+      }
+
+      .syllabus-box {
+        padding: 24px 18px;
+      }
+
+      .curriculum-table th,
+      .curriculum-table td {
+        padding: 12px 10px;
+        font-size: 0.92rem;
+      }
+
+      #topBtn {
+        right: 18px;
+        bottom: 18px;
+        width: 58px;
+        height: 58px;
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 고정 내비게이션 -->
+  <header id="header">
+    <div class="container nav-wrapper">
+      <a href="#home" class="logo">진준하 <span>강사</span></a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">메뉴 ☰</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#about">강사 소개</a></li>
+        <li><a href="#categories">강의 카테고리</a></li>
+        <li><a href="#syllabus">이번 달 강의계획서</a></li>
+        <li><a href="#contact" class="nav-cta">강의 문의</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- 2. 최상단 히어로 섹션 -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-subtitle">미래 산업의 혁신 · 로봇 교육 & 현장 안전 실무 전문가</span>
+        <h1 class="hero-title">
+          현장의 기술과 미래의 진로를 잇는<br />
+          <strong>로봇 교육 전문가 진준하</strong>입니다.
+        </h1>
+        <p class="hero-text">
+          청소년을 위한 <strong>로봇공학자 진로 특강</strong>부터<br />
+          기업과 산업 현장의 경쟁력을 높이는 <strong>로봇 생산성 향상</strong> 및<br />
+          <strong>로봇시스템 안전 관리 실무</strong>까지 체계적인 맞춤형 교육을 제공합니다.
+        </p>
+        <div class="hero-tags">
+          <span class="hero-tag">#직업인특강_로봇공학자</span>
+          <span class="hero-tag">#로봇_생산성_Up</span>
+          <span class="hero-tag">#로봇시스템_안전관리실무</span>
+        </div>
+        <div class="hero-buttons">
+          <a href="#categories" class="btn btn-primary">3대 강의 분야 보기</a>
+          <a href="#syllabus" class="btn btn-outline">이번 달 강의계획서 확인</a>
+        </div>
+      </div>
+
+      <!-- 강사 프로필 카드 -->
+      <div class="hero-profile-card">
+        <div class="instructor-photo-wrap">
+          <!-- 첨부하신 강사 사진 파일명('사진 (1).webp')이 연결되어 있습니다. -->
+          <img src="사진 (1).webp" alt="진준하 강사 프로필 사진" onerror="this.src='https://via.placeholder.com/210x250/1e3f73/ffffff?text=진준하+강사';" />
+        </div>
+        <h2 class="instructor-name">진준하 강사</h2>
+        <p class="instructor-role">로봇공학 교육 · 산업안전 실무 강사</p>
+        <p class="instructor-summary">
+          산업 현장 실무 경험과 쉬운 눈높이 교수법으로<br />
+          청소년 진로 탐색부터 현업 실무자 역량 강화까지 함께합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 강사 프로필 및 핵심 역량 섹션 -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">INSTRUCTOR PROFILE</span>
+        <h2 class="section-title">진준하 강사 소개 및 주요 이력</h2>
+        <p class="section-desc">
+          풍부한 현장 엔지니어링·안전 컨설팅 경험과 체계적인 교육 설계를 바탕으로 학습자 맞춤형 강의를 진행합니다.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>주요 전문 분야 및 활동</h3>
+          <!-- 첨부하신 '이력 사항 내역서.hwp'의 세부 약력 내용을 아래 항목에 맞춰 업데이트해 주세요 -->
+          <ul class="career-list">
+            <li>로봇 분야 전문 강사 (청소년 진로 특강 및 성인·실무자 직무 교육)</li>
+            <li>산업용·협동 로봇 자동화 공정 개선 및 생산성 향상 컨설팅</li>
+            <li>로봇 시스템 위험성 평가(Risk Assessment) 및 안전 제어 실무 지도</li>
+            <li>진로지원센터 및 교육기관 연계 미래 유망 직업인 특강 다수 출강</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <h3>강의 특징 및 교육 철학</h3>
+          <ul class="career-list">
+            <li><strong>눈높이 맞춤 전달:</strong> 중·고등학생에게는 이해하기 쉬운 비유와 사례로, 현장 실무자에게는 즉시 적용 가능한 실전 노하우로 전달합니다.</li>
+            <li><strong>실무 중심 커리큘럼:</strong> 이론에 그치지 않고 실제 로봇 산업 트렌드와 현장 사례를 생생하게 다룹니다.</li>
+            <li><strong>안전 최우선 가치:</strong> 스마트 팩토리 시대에 필수적인 로봇 작업장 안전 수칙과 예방 체계를 명확히 제시합니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 핵심 3대 강의 카테고리 섹션 -->
+  <section id="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">LECTURE CATEGORIES</span>
+        <h2 class="section-title">핵심 교육 강의 카테고리</h2>
+        <p class="section-desc">
+          교육 대상과 기관의 목적에 맞춰 세 가지 특화 카테고리로 전문 강의를 운영합니다.
+        </p>
+      </div>
+
+      <div class="category-grid">
+        <!-- 카테고리 1 -->
+        <article class="category-card">
+          <span class="cat-number">CATEGORY 01</span>
+          <h3 class="cat-title">[직업인 특강 로봇공학자]</h3>
+          <span class="cat-target">대상: 초·중·고 청소년 및 진로 탐색 학습자</span>
+          <p class="cat-desc">
+            미래 4차 산업혁명의 핵심인 로봇 산업의 변화와 로봇공학자가 실제로 하는 일을 생생하게 소개하여 청소년의 진로 설계를 돕습니다.
+          </p>
+          <ul class="cat-points">
+            <li>로봇의 분류와 최신 산업·서비스 로봇 트렌드</li>
+            <li>로봇공학자의 하루와 직무별 필요 역량</li>
+            <li>미래 로봇 전문가로 성장하기 위한 진로 로드맵</li>
+          </ul>
+        </article>
+
+        <!-- 카테고리 2 -->
+        <article class="category-card">
+          <span class="cat-number">CATEGORY 02</span>
+          <h3 class="cat-title">[로봇 생산성 Up]</h3>
+          <span class="cat-target">대상: 제조·산업 현장 실무자, 관리자, 직무 교육생</span>
+          <p class="cat-desc">
+            산업용 로봇 및 협동로봇 도입과 효율적인 운용 전략을 통해 현장 작업 공정을 최적화하고 생산성을 극대화하는 실무 교육입니다.
+          </p>
+          <ul class="cat-points">
+            <li>공정 분석을 통한 로봇 자동화 적용 포인트 도출</li>
+            <li>협동로봇·산업용 로봇 활용 효율 극대화 사례</li>
+            <li>현장 트러블 예방 및 운영 최적화 실무</li>
+          </ul>
+        </article>
+
+        <!-- 카테고리 3 -->
+        <article class="category-card">
+          <span class="cat-number">CATEGORY 03</span>
+          <h3 class="cat-title">[로봇시스템 안전 관리 실무]</h3>
+          <span class="cat-target">대상: 안전 관리자, 로봇 오퍼레이터, 현장 기술자</span>
+          <p class="cat-desc">
+            로봇 작업장에서 발생할 수 있는 중대재해를 예방하기 위해 관련 법규, 위험성 평가 방법, 안전 방호 장치 점검 실무를 다룹니다.
+          </p>
+          <ul class="cat-points">
+            <li>산업용·협동로봇 안전 기준 및 법적 요구사항</li>
+            <li>로봇 시스템 위험성 평가(Risk Assessment) 실습</li>
+            <li>안전 펜스, 라이트 커튼, 비상정지 등 안전장치 관리</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 이번 달 강의계획서 섹션 -->
+  <section class="syllabus-section" id="syllabus">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">MONTHLY SYLLABUS</span>
+        <h2 class="section-title">이번 달 강의계획서</h2>
+        <p class="section-desc">
+          이번 달 진행되는 주요 교육 과정의 상세 강의계획서입니다. 탭을 눌러 과정별 세부 커리큘럼을 확인하실 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 카테고리별 강의계획서 선택 탭 -->
+      <div class="tab-buttons" role="tablist">
+        <button class="tab-btn active" data-target="plan1">① 직업인 특강 로봇공학자 (이번 달 대표 과정)</button>
+        <button class="tab-btn" data-target="plan2">② 로봇 생산성 Up</button>
+        <button class="tab-btn" data-target="plan3">③ 로봇시스템 안전 관리 실무</button>
+      </div>
+
+      <!-- 강의계획서 1: 의왕시진로지원센터 로봇진로특강 반영 -->
+      <div class="syllabus-box active" id="plan1">
+        <div class="syllabus-header">
+          <div>
+            <span class="section-badge">이번 달 진행 강의</span>
+            <h3>미래 산업의 혁신, 로봇 전문가로 가는 길 (로봇진로특강)</h3>
+          </div>
+          <strong>교육기관: 진로지원센터 및 학교 출강 과정</strong>
+        </div>
+
+        <div class="syllabus-meta">
+          <div class="meta-item">
+            <strong>강의 카테고리</strong>
+            <span>[직업인 특강 로봇공학자]</span>
+          </div>
+          <div class="meta-item">
+            <strong>교육 대상</strong>
+            <span>청소년 (중·고등학생 진로 탐색반)</span>
+          </div>
+          <div class="meta-item">
+            <strong>강의 시간</strong>
+            <span>50분 ~ 90분 (기관 일정에 따라 탄력 운영)</span>
+          </div>
+          <div class="meta-item">
+            <strong>교육 목표</strong>
+            <span>로봇 산업 이해 및 로봇공학자 진로 역량 탐색</span>
+          </div>
+        </div>
+
+        <table class="curriculum-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">단계</th>
+              <th style="width: 28%;">주제</th>
+              <th>세부 교육 내용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 도입 (10분)</strong></td>
+              <td>우리 곁으로 다가온 로봇 세상</td>
+              <td>일상생활과 첨단 산업 현장에서 활약하는 다양한 로봇 영상 및 사례로 흥미 유발</td>
+            </tr>
+            <tr>
+              <td><strong>2. 전개 ① (15분)</strong></td>
+              <td>로봇의 분류와 핵심 원리</td>
+              <td>제조업용 로봇, 협동로봇, 서비스 로봇의 차이점과 로봇을 움직이는 핵심 기술 이해</td>
+            </tr>
+            <tr>
+              <td><strong>3. 전개 ② (15분)</strong></td>
+              <td>로봇공학자의 직무와 현장 이야기</td>
+              <td>로봇 설계, 제어, 시스템 통합(SI), 안전 관리 등 다양한 로봇 분야 직업군과 현업 이야기</td>
+            </tr>
+            <tr>
+              <td><strong>4. 정리 (10분)</strong></td>
+              <td>로봇 전문가로 가는 진로 로드맵</td>
+              <td>청소년기 추천 역량, 관련 학과 및 자격 안내, 질의응답(Q&A) 및 진로 퀴즈</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 강의계획서 2: 로봇 생산성 Up -->
+      <div class="syllabus-box" id="plan2">
+        <div class="syllabus-header">
+          <div>
+            <span class="section-badge">산업 실무 과정</span>
+            <h3>스마트 제조 현장을 위한 로봇 생산성 Up 실무</h3>
+          </div>
+          <strong>교육기관: 기업 · 산업단지 · 직무교육기관</strong>
+        </div>
+
+        <div class="syllabus-meta">
+          <div class="meta-item">
+            <strong>강의 카테고리</strong>
+            <span>[로봇 생산성 Up]</span>
+          </div>
+          <div class="meta-item">
+            <strong>교육 대상</strong>
+            <span>생산·공정 관리자 및 로봇 운영 실무자</span>
+          </div>
+          <div class="meta-item">
+            <strong>강의 시간</strong>
+            <span>2시간 ~ 4시간 (집중 워크숍 형태 가능)</span>
+          </div>
+          <div class="meta-item">
+            <strong>교육 목표</strong>
+            <span>자동화 공정 효율 극대화 및 현장 적용 능력 배양</span>
+          </div>
+        </div>
+
+        <table class="curriculum-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">모듈</th>
+              <th style="width: 28%;">주제</th>
+              <th>세부 교육 내용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Module 1</strong></td>
+              <td>제조 자동화 트렌드와 로봇 선정</td>
+              <td>공정별 적합한 로봇(다관절, 스카라, 협동로봇) 선정 기준 및 투자 대비 효과 분석</td>
+            </tr>
+            <tr>
+              <td><strong>Module 2</strong></td>
+              <td>사이클 타임 단축 및 공정 최적화</td>
+              <td>동선 최적화, 그리퍼(End-Effector) 활용 개선을 통한 생산성 향상 기법</td>
+            </tr>
+            <tr>
+              <td><strong>Module 3</strong></td>
+              <td>현장 개선 사례 및 실무 Q&A</td>
+              <td>중소·중견 제조 현장 로봇 도입 성공 사례 분석 및 자사 공정 적용 토의</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 강의계획서 3: 로봇시스템 안전 관리 실무 -->
+      <div class="syllabus-box" id="plan3">
+        <div class="syllabus-header">
+          <div>
+            <span class="section-badge">산업 안전 과정</span>
+            <h3>중대재해 예방을 위한 로봇시스템 안전 관리 실무</h3>
+          </div>
+          <strong>교육기관: 기업 안전보건팀 · 공공 안전교육기관</strong>
+        </div>
+
+        <div class="syllabus-meta">
+          <div class="meta-item">
+            <strong>강의 카테고리</strong>
+            <span>[로봇시스템 안전 관리 실무]</span>
+          </div>
+          <div class="meta-item">
+            <strong>교육 대상</strong>
+            <span>안전보건관리자, 로봇 작업자, 설비 보전 담당자</span>
+          </div>
+          <div class="meta-item">
+            <strong>강의 시간</strong>
+            <span>3시간 ~ 6시간 (이론 + 위험성 평가 사례 실습)</span>
+          </div>
+          <div class="meta-item">
+            <strong>교육 목표</strong>
+            <span>로봇 작업장 유해·위험요인 파악 및 안전 대책 수립</span>
+          </div>
+        </div>
+
+        <table class="curriculum-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">모듈</th>
+              <th style="width: 28%;">주제</th>
+              <th>세부 교육 내용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Module 1</strong></td>
+              <td>로봇 안전 법규 및 국제 표준 이해</td>
+              <td>산업안전보건기준에 관한 규칙 및 ISO 10218 / ISO TS 15066 핵심 요구사항</td>
+            </tr>
+            <tr>
+              <td><strong>Module 2</strong></td>
+              <td>로봇 시스템 위험성 평가 실무</td>
+              <td>교시(Teaching), 보수·점검, 자동 운전 단계별 위험요인 도출 및 감소 대책 수립</td>
+            </tr>
+            <tr>
+              <td><strong>Module 3</strong></td>
+              <td>안전 방호 장치 및 제어 회로 점검</td>
+              <td>안전 매트, 라이트 커튼, 인터록 도어, 비상정지 장치의 올바른 설치 및 점검 기준</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 강의 문의 섹션 -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-banner">
+        <h2>진준하 강사 교육 및 출강 문의</h2>
+        <p>
+          학교·진로지원센터 특강, 기업 재직자 직무 교육, 산업안전 실무 강의 등<br />
+          기관의 일정과 대상에 맞춘 커리큘럼 상담을 친절히 안내해 드립니다.
+        </p>
+        <div class="contact-info-grid">
+          <!-- 아래 연락처와 이메일을 강사님의 실제 정보로 수정해 주세요 -->
+          <div class="contact-pill">📞 전화 문의: 010-0000-0000</div>
+          <div class="contact-pill">✉️ 이메일: instructor@example.com</div>
+          <div class="contact-pill">📍 출강 지역: 전국 출강 가능</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="container">
+      <p><strong>진준하 강사 공식 홈페이지</strong> | 로봇공학 진로 특강 · 로봇 생산성 Up · 로봇시스템 안전 관리 실무</p>
+      <p style="margin-top: 8px;">Copyright © 2026 Jin Jun-ha. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 7. 오른쪽 맨 밑 'TOP' 버튼 -->
+  <button id="topBtn" title="맨 위로 이동" aria-label="페이지 맨 위로 이동">TOP</button>
+
+  <!-- =========================================
+       JavaScript 인터랙션
+  ========================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const header = document.getElementById('header');
+      const topBtn = document.getElementById('topBtn');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navMenu = document.getElementById('navMenu');
+      const navLinks = document.querySelectorAll('.nav-menu a');
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const syllabusBoxes = document.querySelectorAll('.syllabus-box');
+
+      // 1. 모바일 메뉴 열기/닫기
+      mobileMenuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('open');
+      });
+
+      // 모바일 메뉴 항목 클릭 시 메뉴 자동 닫기
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('open');
+        });
+      });
+
+      // 2. 스크롤 이벤트 (헤더 그림자 & 우측 하단 TOP 버튼 표시/숨김)
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+
+        if (scrollY > 40) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+
+        if (scrollY > 300) {
+          topBtn.classList.add('show');
+        } else {
+          topBtn.classList.remove('show');
+        }
+      });
+
+      // 3. TOP 버튼 클릭 시 맨 위로 부드럽게 이동
+      topBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // 4. 이번 달 강의계획서 탭 전환 기능
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // 모든 탭과 콘텐츠 비활성화
+          tabBtns.forEach(b => b.classList.remove('active'));
+          syllabusBoxes.forEach(box => box.classList.remove('active'));
+
+          // 선택한 탭과 해당 강의계획서 활성화
+          btn.classList.add('active');
+          const targetId = btn.getAttribute('data-target');
+          document.getElementById(targetId).classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
